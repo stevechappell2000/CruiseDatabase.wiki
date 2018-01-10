@@ -13,6 +13,7 @@ The Cruise Database supports the following actions:
 <li>cDBGetPoolInfo
 <li>cDBGetTableInfo
 </ul>
+<b>*NOTE: <i>The order of service parameters is not important.</i></b>
 
 Before you can perform any database activities, you must first define the database connection pool using the <b>cDBCreatePool</b> action. Below is a sample set of service parameters for creating a pool.
 
