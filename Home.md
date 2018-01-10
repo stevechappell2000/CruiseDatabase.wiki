@@ -13,3 +13,22 @@ The Cruise Database supports the following actions:
 <li>cDBGetPoolInfo
 <li>cDBGetTableInfo
 </ul>
+
+Before you can perform any database activities, you must first define the database connection pool using the <b>cDBCreatePool</b> action. Below is a sample set of service parameters for creating a pool.
+
+````
+      "parameters": {
+        "pluginName": "CruiseDatabase",
+        "action": "cDBCreatePool",
+        "service": "CreatePoolService",
+        "poolName": "MyPool",
+        "config_DriverClassName": "org.mariadb.jdbc.Driver",
+        "config_jdbcUrl": "jdbc:mysql://my.database.uri/CruiseSample",
+        "config_username": "admin",
+        "config_password": "xxxxxxxxx",
+        "config_maximumPoolSize": "25",
+        "config_minimumIdle": "5"
+      }
+````
+The <b>poolName</b> parameter is how you will access the pool for all subsequent database actions. Once created the database pool remains active until the engine is shutdown. Subsequent calls to create pool with the same poolName will be ignored and the existing pool will remain.
+
