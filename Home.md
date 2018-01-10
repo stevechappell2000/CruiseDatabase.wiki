@@ -30,5 +30,49 @@ Before you can perform any database activities, you must first define the databa
         "config_minimumIdle": "5"
       }
 ````
-The <b>poolName</b> parameter is how you will access the pool for all subsequent database actions. Once created the database pool remains active until the engine is shutdown. Subsequent calls to create pool with the same poolName will be ignored and the existing pool will remain.
+The <b>poolName</b> parameter is how you will access the pool for all subsequent database actions. Once created the database pool remains active until the engine is shutdown. Subsequent calls to <b>cDBCreatePool</b> with the same poolName will be ignored and the existing pool will remain. There is no harm in combining this service call with all other calls and is in fact recommended to insure that the pool exists before you take any further actions.
+
+Sample Select
+````
+    {
+      "parameters": {
+        "pluginName": "CruiseDatabase",
+        "action": "cDBCreatePool",
+        "service": "CreatePoolService",
+        "poolName": "MyPool",
+        "config_DriverClassName": "org.mariadb.jdbc.Driver",
+        "config_jdbcUrl": "jdbc:mysql://my.database.uri/CruiseSample",
+        "config_username": "admin",
+        "config_password": "xxxxxxxxx",
+        "config_maximumPoolSize": "25",
+        "config_minimumIdle": "5"
+      }
+    },
+    {
+      "parameters": {
+        "execute": true,
+        "pluginName": "CruiseDatabase",
+        "action": "select",
+        "service": "selectCustomers",
+        "poolName": "MyPool",
+        "tableName": "customer"
+      }
+    }
+````
+In the call above, we again call the <b>cDBCreatePool</b> to insure we have a connection, then we do the select. If the connection pool already exists, this call is ignored. Since the select is then performed on the pool identified by the <b>poolName</b> parameter and executed. In this case, all the records from the table will be returned.
+
+To filter the records returned, you will need to include additional parameters. If, for example, this table contained a column named <b>FIRSTNAME</b> we could filter on names starting with the letter 's' by doing the following;
+
+````
+    {
+      "parameters": {
+        "execute": true,
+        "pluginName": "CruiseDatabase",
+        "action": "select",
+        "service": "selectCustomers",
+        "poolName": "MyPool",
+        "FIRSTNAME" : "s%"
+        "tableName": "customer"
+      }
+````
 
